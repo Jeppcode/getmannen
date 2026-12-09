@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getmannens julöl</title>
+<meta name="theme-color" content="#0b100e"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kuslig men lekfull, som en spökhistoria berättad vid julbordet
+   IDEA: en anslagstavla i en mörk skogsstuga där man lämnar sin flaska åt Getmannen
+   PICTURE: granskog i natt, en lång gestalt med horn och röda ögon bakom en halmbock i snön
+   COLOUR and TYPE: granmörker, halmguld, blodrött. Grenze Gotisch + Alegreya Sans
+   LAYOUT: en smal kolumn på mobilen, scen överst, sedan kolla-kortet, sedan dina flaskor */
+:root{color-scheme:dark;--bg:#0b100e;--bg2:#121a16;--card:#151f1a;--line:#26342c;--ink:#efe9dc;--mute:#a9b3a8;--gold:#dcb45c;--gold2:#f1d48f;--red:#c3162f;--red2:#ff4a5c;--snow:#dfe7ee}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{position:relative;height:clamp(230px,52vw,340px);overflow:hidden;background:linear-gradient(#060908 0%,#0e1714 70%,var(--bg) 100%)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.snow{position:absolute;inset:-200px 0 0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 40px,#fff9,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#fff8,transparent),radial-gradient(2.5px 2.5px at 150px 70px,#fffa,transparent),radial-gradient(1.5px 1.5px at 60px 170px,#fff7,transparent),radial-gradient(2px 2px at 180px 190px,#fff8,transparent);background-size:200px 200px;animation:fall 14s linear infinite}
+@keyframes fall{to{transform:translateY(200px)}}
+.title{position:absolute;left:max(5vw,18px);top:clamp(16px,4vw,30px);right:40%}
+.title h1{font-size:clamp(34px,8vw,52px);color:var(--ink)}
+.title p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:22em}
+</style>
+<header class="scene" aria-label="En granskog i natt. Bakom en halmbock står en lång gestalt med horn och röda ögon.">
+  <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <symbol id="t" viewBox="0 0 40 100"><path d="M20 0 34 30H26L38 58H28L40 88H23V100H17V88H0L12 58H2L14 30H6Z"/></symbol>
+      <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4efe0"/><stop offset=".55" stop-color="#d9d3bf"/><stop offset="1" stop-color="#d9d3bf" stop-opacity="0"/></radialGradient>
+      <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3db"/><stop offset="1" stop-color="#7f8d96"/></linearGradient>
+    </defs>
+    <circle cx="362" cy="30" r="18" fill="url(#moon)" opacity=".85"/>
+    <g fill="#16211c">
+      <use href="#t" x="-6" y="70" width="44" height="120"/><use href="#t" x="40" y="92" width="34" height="100"/><use href="#t" x="96" y="60" width="46" height="130"/>
+      <use href="#t" x="196" y="80" width="40" height="112"/><use href="#t" x="262" y="66" width="48" height="126"/><use href="#t" x="350" y="70" width="48" height="122"/>
+    </g>
+    <!-- Getmannen -->
+    <g transform="translate(300 72)">
+      <path d="M-4 18C-14 8-20-4-16-14-12-6-8 2-3 8ZM4 18C14 8 20-4 16-14 12-6 8 2 3 8Z" fill="#2a2620"/>
+      <path d="M0 6C-7 6-9 14-8 22-7 28-4 32-3 36H3C4 32 7 28 8 22 9 14 7 6 0 6Z" fill="#0d1110"/>
+      <path d="M-3 36C-12 40-15 54-16 76-17 98-14 118-12 140H-6L-2 96H2L6 140H12C14 118 17 98 16 76 15 54 12 40 3 36Z" fill="#0d1110"/>
+      <path d="M-14 50C-22 70-24 92-22 112L-19 113C-18 96-15 78-11 60ZM14 50C22 70 24 92 22 112L19 113C18 96 15 78 11 60Z" fill="#0d1110"/>
+      <g filter="url(#glow)" fill="#ff3347"><circle cx="-3.2" cy="20" r="1.4"/><circle cx="3.2" cy="20" r="1.4"/></g>
+    </g>
+    <g fill="#0f1814">
+      <use href="#t" x="236" y="96" width="38" height="104"/><use href="#t" x="318" y="104" width="34" height="96"/>
+    </g>
+    <path d="M0 196C70 186 140 192 200 188 270 184 330 192 400 186V220H0Z" fill="url(#ground)"/>
+    <!-- Julbocken -->
+    <g transform="translate(70 160)" stroke="#dcb45c" stroke-width="3.2" stroke-linecap="round" fill="none">
+      <path d="M0 14H34"/><path d="M4 14 2 32M10 14 10 32M26 14 26 32M32 14 34 32"/>
+      <path d="M34 14 42 0"/><path d="M42 0C46-8 54-8 56-2M42 0C40-10 46-16 52-14"/><path d="M42 0 48 6"/>
+      <path d="M0 14C-4 10-6 6-4 2"/>
+      <path d="M17 9V20" stroke="#c3162f" stroke-width="4"/><path d="M38 4 44 10" stroke="#c3162f" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="snow"></div>
+  <div class="title">
+    <h1>Getmannens julöl</h1>
+    <p>Kolla att ingen annan redan valt din öl. Ingen ser vad du köpt. Utom han.</p>
+  </div>
+</header>
+
+<style>
+main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
+.count{display:flex;align-items:center;gap:10px;margin:2px 0 18px;color:var(--mute);font-size:15px}
+.count b{font-family:"Grenze Gotisch",serif;font-size:30px;color:var(--gold);line-height:1}
+.conn{font-size:14px;color:var(--mute);margin:0 0 12px}
+.conn.err{color:var(--red2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 18px 40px #0007}
+.card h2{font-size:28px;margin-bottom:14px;color:var(--ink)}
+.scan{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border-radius:14px;background:var(--gold);color:#1a1408;font-weight:700;font-size:19px;cursor:pointer;border:0;box-shadow:inset 0 -3px 0 #a8842f}
+.scan:active{transform:translateY(1px)}
+.scan svg{width:26px;height:26px}
+.scan input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.or{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--mute);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row{display:flex;gap:10px}
+.field{flex:1;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#0c1310;color:var(--ink);padding:0 14px;font-size:18px;letter-spacing:.04em}
+.field::placeholder{color:#6f7b73;letter-spacing:0}
+.btn{min-height:52px;padding:0 18px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:default}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.res{margin-top:16px;border-radius:14px;padding:16px;display:none}
+.res.show{display:block}
+.res.free{background:#1c2416;border:1px solid #5d6b35}
+.res.taken{background:#2a0e13;border:1px solid var(--red)}
+.res.mine{background:#17201c;border:1px solid var(--line)}
+.res.busy{background:#121a16;border:1px dashed var(--line)}
+.res h3{margin:0 0 4px;font-family:"Grenze Gotisch",serif;font-size:26px;font-weight:800;line-height:1.1}
+.res.free h3{color:var(--gold2)}.res.taken h3{color:var(--red2)}
+.res p{margin:0;color:var(--ink)}
+.res .code{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;margin-top:6px}
+.res .field{margin-top:12px;width:100%;font-size:16px;letter-spacing:0}
+.lock{margin-top:10px;width:100%;min-height:54px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:inset 0 -3px 0 #7d0b1c}
+.lock[disabled]{opacity:.5}
+</style>
+<main>
+  <p class="conn" id="conn" role="status">Lyssnar efter skogen…</p>
+  <div class="count" aria-live="polite"><b id="total">–</b><span id="totalTxt">flaskor ligger redan undanlagda i skogen</span></div>
+
+  <section class="card" aria-labelledby="h-check">
+    <h2 id="h-check">Kolla en öl</h2>
+    <button class="scan" id="scanBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
+      <span>Scanna streckkoden</span>
+    </button>
+    <div class="or">eller skriv in</div>
+    <form class="row" id="form" autocomplete="off">
+      <input class="field" id="code" inputmode="numeric" placeholder="Streckkod eller artikelnr" aria-label="Streckkod eller artikelnummer">
+      <button class="btn" id="checkBtn" type="submit">Kolla</button>
+    </form>
+    <p class="hint">Använd helst siffrorna under streckkoden på flaskan, så blir det samma kod för alla.</p>
+    <div class="res" id="res" aria-live="polite"></div>
+  </section>
+
+<style>
+.mine-list{list-style:none;margin:0;padding:0}
+.mine-list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mine-list li:first-child{border-top:0}
+.bottle{flex:none;width:26px;height:44px}
+.mi{flex:1}
+.mi .n{font-weight:700;overflow-wrap:anywhere}
+.mi .c{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rm{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.rm.yes{border-color:var(--red);color:var(--red2)}
+.confirm{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.empty{color:var(--mute);margin:0}
+details{color:var(--mute);font-size:15px}
+summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items:center;font-weight:700}
+details ul{padding-left:20px;margin:6px 0 0}
+details li{margin-bottom:6px}
+.key{display:block;margin:8px 0;padding:10px 12px;border-radius:10px;background:#0c1310;border:1px solid var(--line);color:var(--ink);font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.keyrow .field{font-size:16px;letter-spacing:0}
+</style>
+  <section class="card" aria-labelledby="h-mine">
+    <h2 id="h-mine">Dina flaskor</h2>
+    <p class="hint" style="margin:-6px 0 10px">Bara du ser den här listan.</p>
+    <ul class="mine-list" id="mine"></ul>
+    <p class="empty" id="mineEmpty">Du har inte lagt undan någon öl än.</p>
+  </section>
+
+  <details class="card">
+    <summary>Så funkar det</summary>
+    <ul>
+      <li>Varje öl sparas bara som ett fingeravtryck av koden. Appen ser att en kod är tagen, men inte vilken öl det är eller vem som tog den.</li>
+      <li>Din mobil får en hemlig nyckel som visar att dina flaskor är dina. Ingen inloggning, inga namn.</li>
+      <li>Ångrar du dig tar du bort din öl, så blir den ledig igen direkt.</li>
+      <li>Samma öl i burk och flaska har olika koder. Kom överens om att alla scannar streckkoden.</li>
+    </ul>
+  </details>
+
+  <details class="card">
+    <summary>Byter du mobil eller webbläsare?</summary>
+    <p style="margin:6px 0 0">Din nyckel bor i den här webbläsaren. Kopiera den om du vill kunna ta bort dina öl från en annan enhet. Visa den inte för någon annan.</p>
+    <code class="key" id="keyTxt">…</code>
+    <div class="keyrow"><button class="rm" type="button" id="copyKey">Kopiera nyckeln</button></div>
+    <form class="keyrow" id="keyForm" autocomplete="off">
+      <input class="field" id="keyIn" placeholder="Klistra in en sparad nyckel" aria-label="Sparad nyckel" style="flex:1;min-height:44px">
+      <button class="rm" type="submit">Använd</button>
+    </form>
+  </details>
+</main>
+
+<style>
+.cam{position:fixed;inset:0;z-index:20;background:#000;display:none;flex-direction:column}
+.cam.open{display:flex}
+.cam video{flex:1;width:100%;height:100%;object-fit:cover;min-height:0}
+.frame{position:absolute;left:8%;right:8%;top:38%;height:22%;border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 100vmax #0009;pointer-events:none}
+.frame::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--red2);box-shadow:0 0 10px var(--red2);animation:scanline 1.6s ease-in-out infinite alternate}
+@keyframes scanline{from{transform:translateY(-36px)}to{transform:translateY(36px)}}
+.camtxt{position:absolute;left:16px;right:16px;top:max(20px,env(safe-area-inset-top));text-align:center;color:#fff;font-family:"Grenze Gotisch",serif;font-size:26px;text-shadow:0 2px 8px #000}
+.camsub{position:absolute;left:16px;right:16px;top:calc(38% + 22% + 16px);text-align:center;color:#ddd;font-size:15px}
+.cambar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:16px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#000c)}
+.cambar>*{flex:1;min-height:52px;border-radius:12px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cancel{background:#fff1;border:1px solid #fff5;color:#fff}
+.photo{background:var(--gold);color:#1a1408;border:0}
+.photo input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style>
+<div class="cam" id="cam" role="dialog" aria-modal="true" aria-label="Scanna streckkod">
+  <video id="video" playsinline muted></video>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="camtxt">Håll streckkoden i rutan</div>
+  <div class="camsub" id="camSub">Startar kameran…</div>
+  <div class="cambar">
+    <button class="cancel" type="button" id="camClose">Avbryt</button>
+    <label class="photo"><span>Ta en bild istället</span><input type="file" id="file" accept="image/*" capture="environment"></label>
+  </div>
+</div>
+
+<script>
+/* ======= FYLL I DINA SUPABASE-UPPGIFTER HÄR ======= */
+const SUPABASE_URL = 'https://argtcvyytroaoksxbkrz.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8Y1bOuMkdv0MZbOkHKQ__A_kWfI5oLJ';
+/* ================================================== */
+{
+const $=id=>document.getElementById(id);
+const SALT='getmannen-julol-v1:';
+const configured=!/DITT-PROJEKT|DIN-NYCKEL/.test(SUPABASE_URL+SUPABASE_KEY);
+let token='',local={},myFps=[],count=null,current=null,busy=false,online=false;
+
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function newToken(){const a=new Uint8Array(24);crypto.getRandomValues(a);return 'gm-'+Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
+token=load('gm-token')||'';if(token.length<20){token=newToken();store('gm-token',token)}
+try{local=JSON.parse(load('gm-mine')||'{}')||{}}catch(e){local={}}
+const saveLocal=()=>store('gm-mine',JSON.stringify(local));
+
+function norm(v){return String(v||'').replace(/\D/g,'').replace(/^0+/,'')}
+function kind(c){return [8,11,12,13].includes(c.length)?'Streckkod':'Artikelnr'}
+function cyrb(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0')}
+async function fpOf(c){
+  const s=SALT+c;
+  if(crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
+  return cyrb(s);
+}
+async function rpc(fn,args){
+  const h={'Content-Type':'application/json',apikey:SUPABASE_KEY};
+  if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),10000);
+  try{
+    const r=await fetch(SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args||{}),signal:ctl.signal});
+    if(!r.ok)throw new Error('http '+r.status);
+    return await r.json();
+  }finally{clearTimeout(t)}
+}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function setConn(t,err){const c=$('conn');c.textContent=t||'';c.classList.toggle('err',!!err);c.hidden=!t}
+
+function renderCount(){
+  $('total').textContent=count==null?'–':count;
+  $('totalTxt').textContent=count===1?'flaska ligger redan undanlagd i skogen':'flaskor ligger redan undanlagda i skogen';
+}
+function renderRes(){
+  const r=$('res');r.replaceChildren();r.className='res';
+  if(!current)return;
+  r.classList.add('show');
+  if(current.wait){r.classList.add('busy');r.append(el('p',null,current.wait));return}
+  if(current.err){r.classList.add('taken');r.append(el('h3',null,current.title||'Han ser ingenting'),el('p',null,current.err));return}
+  const {c,s}=current;r.classList.add(s==='just'?'free':s);
+  if(s==='taken'){
+    r.append(el('h3',null,'Redan tagen'),el('p',null,'Någon har redan lagt undan just den här. Getmannen viskar: välj en annan.'));
+  }else if(s==='mine'){
+    r.append(el('h3',null,'Den är redan din'),el('p',null,'Du har redan lagt undan den här ölen.'));
+  }else if(s==='just'){
+    r.append(el('h3',null,'Undanlagd'),el('p',null,'Den är din nu. Getmannen vaktar den åt dig.'));
+  }else if(s==='full'){
+    r.classList.add('taken');r.append(el('h3',null,'Nu räcker det'),el('p',null,'Du har redan tio öl undanlagda. Ta bort någon först.'));
+  }else{
+    r.append(el('h3',null,'Ledig'),el('p',null,'Ingen har valt den här än. Lägg undan den innan någon annan hinner.'));
+    const note=el('input','field');note.maxLength=60;note.placeholder='Egen anteckning, t.ex. ölens namn (bara du ser)';note.setAttribute('aria-label','Egen anteckning');
+    const b=el('button','lock',busy?'Lägger undan…':'Lägg undan den');b.type='button';b.disabled=busy;
+    b.addEventListener('click',()=>add(note.value.trim()));
+    r.append(note,b);
+  }
+  r.append(el('p','code',kind(c)+' '+c));
+}
+function bottleSvg(){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 26 44');s.setAttribute('class','bottle');s.setAttribute('aria-hidden','true');s.innerHTML='<path d="M10 1h6v9c0 3 6 5 6 11v20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V21c0-6 6-8 6-11Z" fill="#3a2a12" stroke="#dcb45c" stroke-width="1.5"/><rect x="6" y="24" width="14" height="10" rx="1" fill="#c3162f"/>';return s}
+function renderMine(){
+  const ul=$('mine');ul.replaceChildren();
+  $('mineEmpty').hidden=myFps.length>0;
+  myFps.forEach(fp=>{
+    const it=local[fp]||null;
+    const li=el('li');const mi=el('div','mi');
+    mi.append(el('div','n',it?(it.n||'Hemlig öl'):'Hemlig öl'),el('div','c',it?kind(it.c)+' '+it.c:'Sparad på en annan enhet'));
+    const box=el('div','confirm');const rm=el('button','rm','Ta bort');rm.type='button';
+    rm.addEventListener('click',()=>{
+      box.replaceChildren();
+      const y=el('button','rm yes','Ja, ta bort');y.type='button';y.addEventListener('click',()=>remove(fp));
+      const n=el('button','rm','Behåll');n.type='button';n.addEventListener('click',renderMine);
+      box.append(y,n);y.focus();
+    });
+    box.append(rm);li.append(bottleSvg(),mi,box);ul.append(li);
+  });
+}
+function render(){renderCount();renderRes();renderMine();$('keyTxt').textContent=token}
+
+async function refresh(){
+  if(!configured)return;
+  try{
+    const [n,mine]=await Promise.all([rpc('beer_count'),rpc('my_beers',{p_token:token})]);
+    count=typeof n==='number'?n:null;myFps=Array.isArray(mine)?mine.map(x=>typeof x==='string'?x:(x&&typeof x.my_beers==='string'?x.my_beers:null)).filter(Boolean):[];
+    online=true;setConn('');
+  }catch(e){setConn(online?'Tappade kontakten med skogen. Försöker igen…':'Får ingen kontakt med databasen. Kolla nätet och ladda om.',true)}
+  render();
+}
+
+async function check(raw){
+  const c=norm(raw);
+  if(c.length<3){current={err:'Skriv minst tre siffror, gärna hela streckkoden.'};renderRes();return}
+  $('code').value=c;
+  if(!configured){current={title:'Inte uppsatt än',err:'Fyll i Supabase-adressen och nyckeln längst ner i filen först.'};renderRes();return}
+  current={wait:'Getmannen nosar i skogen…'};renderRes();
+  try{const fp=await fpOf(c);const s=await rpc('beer_status',{p_fp:fp,p_token:token});current={c,fp,s:String(s)}}
+  catch(e){current={title:'Ingen kontakt',err:'Kunde inte fråga databasen. Kolla nätet och försök igen.'}}
+  renderRes();
+}
+async function add(note){
+  if(busy||!current||current.s!=='free')return;
+  busy=true;renderRes();
+  const {c,fp}=current;
+  try{
+    const s=String(await rpc('add_beer',{p_fp:fp,p_token:token}));
+    if(s==='mine'){local[fp]={c,n:note.slice(0,60)};saveLocal();current.s='just';if(navigator.vibrate)navigator.vibrate(60)}
+    else current.s=s;
+  }catch(e){current={title:'Ingen kontakt',err:'Kunde inte spara. Försök igen.'}}
+  busy=false;await refresh();
+}
+async function remove(fp){
+  if(busy)return;busy=true;
+  try{await rpc('remove_beer',{p_fp:fp,p_token:token});delete local[fp];saveLocal();if(current&&current.fp===fp)current=null}
+  catch(e){setConn('Kunde inte ta bort. Försök igen.',true)}
+  busy=false;await refresh();
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();check($('code').value)});
+
+$('copyKey').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(token);e.target.textContent='Kopierad'}catch(err){e.target.textContent='Markera och kopiera ovan'}});
+$('keyForm').addEventListener('submit',e=>{e.preventDefault();const v=$('keyIn').value.trim();if(v.length<20){$('keyIn').value='';$('keyIn').placeholder='Den nyckeln ser inte rätt ut';return}token=v;store('gm-token',v);$('keyIn').value='';current=null;refresh()});
+
+/* ===== Streckkodsläsning ===== */
+const FORMATS=['ean_13','ean_8','upc_a','upc_e'];
+let zxP=null,detector=null,stream=null,scanning=false,timer=null;
+function loadZX(){if(window.ZXing)return Promise.resolve(window.ZXing);if(!zxP)zxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=()=>ok(window.ZXing);s.onerror=()=>{zxP=null;no(new Error('zx'))};document.head.append(s)});return zxP}
+async function getDetector(){
+  if(detector!==null)return detector;
+  detector=false;
+  if('BarcodeDetector' in window){try{const sup=await BarcodeDetector.getSupportedFormats();if(sup.includes('ean_13'))detector=new BarcodeDetector({formats:FORMATS.filter(f=>sup.includes(f))})}catch(e){}}
+  return detector;
+}
+function zxDecode(Z,cv){
+  const hints=new Map();hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);hints.set(Z.DecodeHintType.TRY_HARDER,true);
+  const rd=new Z.MultiFormatReader();rd.setHints(hints);
+  try{return rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch(e){return null}
+}
+function toCanvas(src,sw,sh,max,rot,crop){
+  let sx=0,sy=0,w=sw,h=sh;
+  if(crop){w=sw*.9;h=sh*.45;sx=(sw-w)/2;sy=(sh-h)/2}
+  const sc=Math.min(1,max/Math.max(w,h));const dw=Math.round(w*sc),dh=Math.round(h*sc);
+  const cv=document.createElement('canvas');const r=rot%180!==0;cv.width=r?dh:dw;cv.height=r?dw:dh;
+  const x=cv.getContext('2d',{willReadFrequently:true});x.translate(cv.width/2,cv.height/2);x.rotate(rot*Math.PI/180);x.drawImage(src,sx,sy,w,h,-dw/2,-dh/2,dw,dh);return cv;
+}
+async function decodeCanvas(cv){
+  const d=await getDetector();
+  if(d){try{const r=await d.detect(cv);if(r[0])return r[0].rawValue}catch(e){}return null}
+  const Z=await loadZX();return zxDecode(Z,cv);
+}
+function found(v){
+  if(navigator.vibrate)navigator.vibrate(80);
+  closeCam();check(v);
+}
+async function tick(){
+  if(!scanning)return;
+  const v=$('video');
+  if(v.readyState>=2&&v.videoWidth){
+    try{const code=await decodeCanvas(toCanvas(v,v.videoWidth,v.videoHeight,960,0,true));if(code&&scanning){found(code);return}}catch(e){}
+  }
+  timer=setTimeout(tick,220);
+}
+async function openCam(){
+  $('cam').classList.add('open');$('camSub').textContent='Startar kameran…';
+  getDetector();if(!('BarcodeDetector' in window))loadZX().catch(()=>{});
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    const v=$('video');v.srcObject=stream;await v.play();
+    $('camSub').textContent='Håll still en sekund. Avstånd ungefär en handbredd.';
+    scanning=true;tick();
+  }catch(e){
+    $('camSub').textContent='Kameran gick inte att starta. Tillåt kameran i webbläsaren, eller ta en bild istället.';
+  }
+}
+function closeCam(){
+  scanning=false;clearTimeout(timer);
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  $('video').srcObject=null;$('cam').classList.remove('open');
+}
+$('scanBtn').addEventListener('click',openCam);
+$('camClose').addEventListener('click',closeCam);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cam').classList.contains('open'))closeCam()});
+
+async function decodeFile(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+    const tries=[[1400,0],[900,0],[1400,90],[700,0],[900,90]];
+    for(const [m,r] of tries){const v=await decodeCanvas(toCanvas(img,img.width,img.height,m,r,false));if(v)return v}
+    return null;
+  }finally{URL.revokeObjectURL(url)}
+}
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  closeCam();current={wait:'Getmannen kisar på streckkoden…'};renderRes();
+  let v=null;try{v=await decodeFile(f)}catch(err){v=null}
+  if(v)check(v);else{current={err:'Kunde inte läsa streckkoden. Fota närmare och skarpt, rakt framifrån, eller skriv siffrorna under streckkoden.'};renderRes()}
+});
+
+/* ===== Start ===== */
+render();
+if(!configured)setConn('Inte uppsatt än: fyll i Supabase-adressen och nyckeln i filen.',true);
+else{refresh();setInterval(()=>{if(!document.hidden&&!busy)refresh()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+}
+</script>
+</body>
+</html>
