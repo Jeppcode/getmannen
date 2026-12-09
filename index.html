@@ -113,9 +113,19 @@ main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
 </style>
 <main>
   <p class="conn" id="conn" role="status">Lyssnar efter skogen…</p>
-  <div class="count" aria-live="polite"><b id="total">–</b><span id="totalTxt">flaskor ligger redan undanlagda i skogen</span></div>
+  <div class="count" aria-live="polite"><b id="total">–</b><span id="totalTxt">vaktas just nu av getmannen</span></div>
 
-  <section class="card" aria-labelledby="h-check">
+  <section class="card gate" id="gate" aria-labelledby="h-gate" hidden>
+    <h2 id="h-gate">Vem är du?</h2>
+    <form id="gateForm" autocomplete="off">
+      <label class="lbl" for="word">Ditt namn</label>
+      <input class="field" id="word" autocomplete="given-name" maxlength="40" style="width:100%;padding:0 12px" placeholder="Tänk inte ens tanken att skriva någon annans namn">
+      <button class="lock" type="submit" id="gateBtn">Fortsätt</button>
+      <p class="gmsg" id="gateMsg" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card" id="checkCard" aria-labelledby="h-check">
     <h2 id="h-check">Kolla en öl</h2>
     <button class="scan" id="scanBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
@@ -145,6 +155,13 @@ main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
 .ask span{flex-basis:100%;font-size:15px}
 .ask .rm{flex:1}
 .empty{color:var(--mute);margin:0}
+.lbl{display:block;font-weight:700;margin-bottom:8px}
+#word{letter-spacing:0;font-size:17px}
+#word::placeholder{font-size:13px;color:#8a7a5a;font-style:italic}
+.gmsg{margin:10px 0 0;min-height:1.5em;color:var(--red2);font-weight:500}
+.gmsg:empty{display:none}
+.me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.me span{flex:1 1 160px}.me b{color:var(--ink);overflow-wrap:anywhere}
 .tip{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid #5d4a1f;background:#1f1a0e;font-size:15px;color:var(--ink)}
 .tip b{color:var(--gold2)}
 details{color:var(--mute);font-size:15px}
@@ -152,18 +169,21 @@ summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items
 details ul{padding-left:20px;margin:6px 0 0}
 details li{margin-bottom:6px}
 </style>
-  <section class="card" aria-labelledby="h-mine">
+  <section class="card" id="mineCard" aria-labelledby="h-mine">
     <h2 id="h-mine">Dina flaskor</h2>
     <p class="hint" style="margin:-6px 0 10px">Bara du ser den här listan.</p>
     <ul class="mine-list" id="mine"></ul>
     <p class="empty" id="mineEmpty">Du har inte lagt undan någon öl än.</p>
+    <div class="me">
+      <span>Inne som <b id="myWord"></b></span>
+    </div>
   </section>
 
   <details class="card">
     <summary>Så funkar det</summary>
     <ul>
       <li>Varje öl sparas bara som ett fingeravtryck av koden. Appen ser att en kod är tagen, men inte vilken öl det är eller vem som tog den.</li>
-      <li>Din mobil får en hemlig nyckel som visar att dina flaskor är dina. Ingen inloggning, inga namn.</li>
+      <li>Ditt namn visar vilka flaskor som är dina. Det syns aldrig för de andra. Skriv bara in ditt eget namn, så behålls hemligheten.</li>
       <li>Ångrar du dig tar du bort din öl, så blir den ledig igen direkt.</li>
       <li>Samma öl i burk och flaska har olika koder. Därför: välj burk när du kan, och scanna alltid streckkoden.</li>
     </ul>
@@ -210,8 +230,9 @@ let token='',local={},myFps=[],count=null,current=null,busy=false,online=false;
 
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function newToken(){const a=new Uint8Array(24);crypto.getRandomValues(a);return 'gm-'+Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
-token=load('gm-token')||'';if(token.length<20){token=newToken();store('gm-token',token)}
+const normWord=w=>String(w||'').trim().toLowerCase().replace(/\s+/g,' ');
+const toToken=n=>'namn:'+normWord(n);
+let myName=load('gm-name')||'';token=normWord(myName)?toToken(myName):'';
 try{local=JSON.parse(load('gm-mine')||'{}')||{}}catch(e){local={}}
 const saveLocal=()=>store('gm-mine',JSON.stringify(local));
 
@@ -283,12 +304,17 @@ function renderMine(){
     li.append(bottleSvg(),mi,rm);ul.append(li);
   });
 }
-function render(){renderCount();renderRes();renderMine()}
+function renderGate(){
+  const has=!!token;
+  $('gate').hidden=has||!configured;$('checkCard').hidden=!has&&configured;$('mineCard').hidden=!has&&configured;
+  $('myWord').textContent=myName;
+}
+function render(){renderGate();renderCount();renderRes();renderMine()}
 
 async function refresh(){
   if(!configured)return;
   try{
-    const [n,mine]=await Promise.all([rpc('beer_count'),rpc('my_beers',{p_token:token})]);
+    const [n,mine]=await Promise.all([rpc('beer_count'),token?rpc('my_beers',{p_token:token}):Promise.resolve([])]);
     count=typeof n==='number'?n:null;myFps=Array.isArray(mine)?mine.map(x=>typeof x==='string'?x:(x&&typeof x.my_beers==='string'?x.my_beers:null)).filter(Boolean):[];
     online=true;setConn('');
   }catch(e){setConn(online?'Tappade kontakten med skogen. Försöker igen…':'Får ingen kontakt med databasen. Kolla nätet och ladda om.',true)}
@@ -312,6 +338,7 @@ async function add(note){
   try{
     const s=String(await rpc('add_beer',{p_fp:fp,p_token:token}));
     if(s==='mine'){local[fp]={c,n:note.slice(0,60)};saveLocal();current.s='just';if(navigator.vibrate)navigator.vibrate(60)}
+    else if(s==='noplayer'){forget();$('gateMsg').textContent='Skriv ditt namn igen.';return}
     else current.s=s;
   }catch(e){current={title:'Ingen kontakt',err:'Kunde inte spara. Försök igen.'}}
   busy=false;await refresh();
@@ -324,6 +351,19 @@ async function remove(fp){
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();check($('code').value)});
 
+/* ===== Namn ===== */
+function forget(){token='';myName='';busy=false;try{localStorage.removeItem('gm-name')}catch(e){}myFps=[];current=null;$('word').value='';render()}
+$('gateForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('word').value.trim().replace(/\s+/g,' '),msg=$('gateMsg'),b=$('gateBtn');
+  if(!name){msg.textContent='Skriv ditt namn.';return}
+  b.disabled=true;msg.textContent='';
+  try{
+    const t=toToken(name);const r=String(await rpc('register_player',{p_token:t}));
+    if(r!=='ok'&&r!=='taken'){msg.textContent='Något blev fel. Försök igen.';b.disabled=false;return}
+    token=t;myName=name;store('gm-name',name);b.disabled=false;await refresh();
+  }catch(err){msg.textContent='Ingen kontakt med databasen. Försök igen.';b.disabled=false}
+});
 
 /* ===== Streckkodsläsning ===== */
 const FORMATS=['ean_13','ean_8','upc_a','upc_e'];
