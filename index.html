@@ -113,7 +113,7 @@ main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
 </style>
 <main>
   <p class="conn" id="conn" role="status">Lyssnar efter skogen…</p>
-  <div class="count" aria-live="polite"><b id="total">–</b><span id="totalTxt">vaktas just nu av getmannen</span></div>
+  <div class="count" aria-live="polite"><b id="total">–</b><span id="totalTxt">flaskor vaktas just nu av Getmannen</span></div>
 
   <section class="card gate" id="gate" aria-labelledby="h-gate" hidden>
     <h2 id="h-gate">Vem är du?</h2>
@@ -259,7 +259,7 @@ function setConn(t,err){const c=$('conn');c.textContent=t||'';c.classList.toggle
 
 function renderCount(){
   $('total').textContent=count==null?'–':count;
-  $('totalTxt').textContent=count===1?'flaska ligger redan undanlagd i skogen':'flaskor ligger redan undanlagda i skogen';
+  $('totalTxt').textContent=count===1?'flaska vaktas just nu av Getmannen':'flaskor vaktas just nu av Getmannen';
 }
 function renderRes(){
   const r=$('res');r.replaceChildren();r.className='res';
