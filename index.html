@@ -31,33 +31,38 @@ button,input{font:inherit}
 @keyframes fall{to{transform:translateY(200px)}}
 .title{position:absolute;left:max(5vw,18px);top:clamp(16px,4vw,30px);right:40%}
 .title h1{font-size:clamp(34px,8vw,52px);color:var(--ink)}
-.title p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:22em}
+.eyes{animation:blink 7s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 </style>
 <header class="scene" aria-label="En granskog i natt. Bakom en halmbock står en lång gestalt med horn och röda ögon.">
-  <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax meet" overflow="visible" aria-hidden="true">
     <defs>
       <symbol id="t" viewBox="0 0 40 100"><path d="M20 0 34 30H26L38 58H28L40 88H23V100H17V88H0L12 58H2L14 30H6Z"/></symbol>
       <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4efe0"/><stop offset=".55" stop-color="#d9d3bf"/><stop offset="1" stop-color="#d9d3bf" stop-opacity="0"/></radialGradient>
-      <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="mist" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#8fa69b" stop-opacity=".42"/><stop offset=".6" stop-color="#5f766b" stop-opacity=".14"/><stop offset="1" stop-color="#5f766b" stop-opacity="0"/></radialGradient>
+      <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3db"/><stop offset="1" stop-color="#7f8d96"/></linearGradient>
     </defs>
     <circle cx="362" cy="30" r="18" fill="url(#moon)" opacity=".85"/>
     <g fill="#16211c">
+      <use href="#t" x="-260" y="72" width="44" height="120"/><use href="#t" x="-190" y="92" width="36" height="100"/><use href="#t" x="-120" y="64" width="46" height="128"/><use href="#t" x="-60" y="88" width="38" height="104"/>
+      <use href="#t" x="420" y="74" width="44" height="118"/><use href="#t" x="486" y="94" width="36" height="98"/><use href="#t" x="548" y="62" width="48" height="130"/><use href="#t" x="620" y="86" width="40" height="106"/>
       <use href="#t" x="-6" y="70" width="44" height="120"/><use href="#t" x="40" y="92" width="34" height="100"/><use href="#t" x="96" y="60" width="46" height="130"/>
       <use href="#t" x="196" y="80" width="40" height="112"/><use href="#t" x="262" y="66" width="48" height="126"/><use href="#t" x="350" y="70" width="48" height="122"/>
     </g>
     <!-- Getmannen -->
-    <g transform="translate(300 72)">
-      <path d="M-4 18C-14 8-20-4-16-14-12-6-8 2-3 8ZM4 18C14 8 20-4 16-14 12-6 8 2 3 8Z" fill="#2a2620"/>
-      <path d="M0 6C-7 6-9 14-8 22-7 28-4 32-3 36H3C4 32 7 28 8 22 9 14 7 6 0 6Z" fill="#0d1110"/>
-      <path d="M-3 36C-12 40-15 54-16 76-17 98-14 118-12 140H-6L-2 96H2L6 140H12C14 118 17 98 16 76 15 54 12 40 3 36Z" fill="#0d1110"/>
-      <path d="M-14 50C-22 70-24 92-22 112L-19 113C-18 96-15 78-11 60ZM14 50C22 70 24 92 22 112L19 113C18 96 15 78 11 60Z" fill="#0d1110"/>
-      <g filter="url(#glow)" fill="#ff3347"><circle cx="-3.2" cy="20" r="1.4"/><circle cx="3.2" cy="20" r="1.4"/></g>
+    <ellipse cx="300" cy="120" rx="62" ry="78" fill="url(#mist)"/>
+    <g transform="translate(300 62) scale(1.18)" stroke="#62776c" stroke-width=".7" stroke-linejoin="round">
+      <path d="M-4 18C-14 8-20-4-16-14-12-6-8 2-3 8ZM4 18C14 8 20-4 16-14 12-6 8 2 3 8Z" fill="#3b3428"/>
+      <path d="M0 6C-7 6-9 14-8 22-7 28-4 32-3 36H3C4 32 7 28 8 22 9 14 7 6 0 6Z" fill="#050807"/>
+      <path d="M-3 36C-12 40-15 54-16 76-17 98-14 118-12 140H-6L-2 96H2L6 140H12C14 118 17 98 16 76 15 54 12 40 3 36Z" fill="#050807"/>
+      <path d="M-14 50C-22 70-24 92-22 112L-19 113C-18 96-15 78-11 60ZM14 50C22 70 24 92 22 112L19 113C18 96 15 78 11 60Z" fill="#050807"/>
+      <g class="eyes" filter="url(#glow)" fill="#ff3347" stroke="none"><circle cx="-3.2" cy="20" r="1.7"/><circle cx="3.2" cy="20" r="1.7"/></g>
     </g>
     <g fill="#0f1814">
       <use href="#t" x="236" y="96" width="38" height="104"/><use href="#t" x="318" y="104" width="34" height="96"/>
     </g>
-    <path d="M0 196C70 186 140 192 200 188 270 184 330 192 400 186V220H0Z" fill="url(#ground)"/>
+    <path d="M-400 192C-300 184-200 194-100 190-40 188-20 194 0 196 70 186 140 192 200 188 270 184 330 192 400 186 480 182 560 192 640 188 720 186 760 190 800 192V240H-400Z" fill="url(#ground)"/>
     <!-- Julbocken -->
     <g transform="translate(70 160)" stroke="#dcb45c" stroke-width="3.2" stroke-linecap="round" fill="none">
       <path d="M0 14H34"/><path d="M4 14 2 32M10 14 10 32M26 14 26 32M32 14 34 32"/>
@@ -69,7 +74,6 @@ button,input{font:inherit}
   <div class="snow"></div>
   <div class="title">
     <h1>Getmannens julöl</h1>
-    <p>Kolla att ingen annan redan valt din öl. Ingen ser vad du köpt. Utom han.</p>
   </div>
 </header>
 
@@ -122,13 +126,14 @@ main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
       <input class="field" id="code" inputmode="numeric" placeholder="Streckkod eller artikelnr" aria-label="Streckkod eller artikelnummer">
       <button class="btn" id="checkBtn" type="submit">Kolla</button>
     </form>
-    <p class="hint">Använd helst siffrorna under streckkoden på flaskan, så blir det samma kod för alla.</p>
+    <p class="hint">Använd helst siffrorna under streckkoden, så blir det samma kod för alla.</p>
+    <p class="tip"><b>Burk eller flaska?</b> Om du kan välja mellan burk och flaska, välj burk för att minimera dubbletter av samma dryck.</p>
     <div class="res" id="res" aria-live="polite"></div>
   </section>
 
 <style>
 .mine-list{list-style:none;margin:0;padding:0}
-.mine-list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mine-list li{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .mine-list li:first-child{border-top:0}
 .bottle{flex:none;width:26px;height:44px}
 .mi{flex:1}
@@ -136,15 +141,16 @@ main{max-width:560px;margin:0 auto;padding:4px 16px 40px}
 .mi .c{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rm{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
 .rm.yes{border-color:var(--red);color:var(--red2)}
-.confirm{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ask{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:#2a0e13;border:1px solid #5a1a24}
+.ask span{flex-basis:100%;font-size:15px}
+.ask .rm{flex:1}
 .empty{color:var(--mute);margin:0}
+.tip{margin:12px 0 0;padding:10px 12px;border-radius:10px;border:1px solid #5d4a1f;background:#1f1a0e;font-size:15px;color:var(--ink)}
+.tip b{color:var(--gold2)}
 details{color:var(--mute);font-size:15px}
 summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items:center;font-weight:700}
 details ul{padding-left:20px;margin:6px 0 0}
 details li{margin-bottom:6px}
-.key{display:block;margin:8px 0;padding:10px 12px;border-radius:10px;background:#0c1310;border:1px solid var(--line);color:var(--ink);font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
-.keyrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.keyrow .field{font-size:16px;letter-spacing:0}
 </style>
   <section class="card" aria-labelledby="h-mine">
     <h2 id="h-mine">Dina flaskor</h2>
@@ -159,20 +165,10 @@ details li{margin-bottom:6px}
       <li>Varje öl sparas bara som ett fingeravtryck av koden. Appen ser att en kod är tagen, men inte vilken öl det är eller vem som tog den.</li>
       <li>Din mobil får en hemlig nyckel som visar att dina flaskor är dina. Ingen inloggning, inga namn.</li>
       <li>Ångrar du dig tar du bort din öl, så blir den ledig igen direkt.</li>
-      <li>Samma öl i burk och flaska har olika koder. Kom överens om att alla scannar streckkoden.</li>
+      <li>Samma öl i burk och flaska har olika koder. Därför: välj burk när du kan, och scanna alltid streckkoden.</li>
     </ul>
   </details>
 
-  <details class="card">
-    <summary>Byter du mobil eller webbläsare?</summary>
-    <p style="margin:6px 0 0">Din nyckel bor i den här webbläsaren. Kopiera den om du vill kunna ta bort dina öl från en annan enhet. Visa den inte för någon annan.</p>
-    <code class="key" id="keyTxt">…</code>
-    <div class="keyrow"><button class="rm" type="button" id="copyKey">Kopiera nyckeln</button></div>
-    <form class="keyrow" id="keyForm" autocomplete="off">
-      <input class="field" id="keyIn" placeholder="Klistra in en sparad nyckel" aria-label="Sparad nyckel" style="flex:1;min-height:44px">
-      <button class="rm" type="submit">Använd</button>
-    </form>
-  </details>
 </main>
 
 <style>
@@ -276,17 +272,18 @@ function renderMine(){
     const it=local[fp]||null;
     const li=el('li');const mi=el('div','mi');
     mi.append(el('div','n',it?(it.n||'Hemlig öl'):'Hemlig öl'),el('div','c',it?kind(it.c)+' '+it.c:'Sparad på en annan enhet'));
-    const box=el('div','confirm');const rm=el('button','rm','Ta bort');rm.type='button';
+    const rm=el('button','rm','Ta bort');rm.type='button';
     rm.addEventListener('click',()=>{
-      box.replaceChildren();
+      rm.hidden=true;
+      const ask=el('div','ask');
       const y=el('button','rm yes','Ja, ta bort');y.type='button';y.addEventListener('click',()=>remove(fp));
       const n=el('button','rm','Behåll');n.type='button';n.addEventListener('click',renderMine);
-      box.append(y,n);y.focus();
+      ask.append(el('span',null,'Ta bort den här ölen?'),y,n);li.append(ask);y.focus();
     });
-    box.append(rm);li.append(bottleSvg(),mi,box);ul.append(li);
+    li.append(bottleSvg(),mi,rm);ul.append(li);
   });
 }
-function render(){renderCount();renderRes();renderMine();$('keyTxt').textContent=token}
+function render(){renderCount();renderRes();renderMine()}
 
 async function refresh(){
   if(!configured)return;
@@ -327,8 +324,6 @@ async function remove(fp){
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();check($('code').value)});
 
-$('copyKey').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(token);e.target.textContent='Kopierad'}catch(err){e.target.textContent='Markera och kopiera ovan'}});
-$('keyForm').addEventListener('submit',e=>{e.preventDefault();const v=$('keyIn').value.trim();if(v.length<20){$('keyIn').value='';$('keyIn').placeholder='Den nyckeln ser inte rätt ut';return}token=v;store('gm-token',v);$('keyIn').value='';current=null;refresh()});
 
 /* ===== Streckkodsläsning ===== */
 const FORMATS=['ean_13','ean_8','upc_a','upc_e'];
